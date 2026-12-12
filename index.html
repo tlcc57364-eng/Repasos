@@ -1,159 +1,125 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Repasos — 10.º semestre</title>
-  <meta name="description" content="Repasos tipo quiz para las materias del décimo semestre: Sistemas Expertos, Inteligencia Artificial, Computación Móvil, Legislación Informática y Gerencia de Proyectos de Software.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23000'/><text x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='Impact,sans-serif' font-size='40' fill='%23d1ffca'>R</text></svg>">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/styles.css">
-  <link rel="stylesheet" href="assets/motion.css">
-  <script>document.documentElement.classList.add("js")</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Para mi amor · 4 meses</title>
+<meta name="claude:search" content="Carta de amor animada en español para celebrar 4 meses. Un corazón de partículas se va hilando en vino tinto, negro, rosado y cian; al tocarlo se dispersa y aparece la carta.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{--vino:#7b1232;--rosa:#ff5fa8;--cian:#3fe3ee;--texto:#f6e9ee;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#060103;color:var(--texto);min-height:100%;font-family:'Cormorant Garamond',Georgia,serif}
+body{background:radial-gradient(ellipse at 50% 35%,#2a0511 0%,#0c0106 55%,#030001 100%) fixed #060103}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-  <div class="site-in" aria-hidden="true"><span class="spinner"></span><span class="label">Repasos</span></div>
-  <header class="wrap nav">
-    <a class="brand" href="index.html">Repasos</a>
-    <nav class="pill" aria-label="Principal">
-      <a href="index.html" aria-current="page">Inicio</a>
-      <a href="#materias">Materias</a>
-      <a href="sistemas-expertos.html">Sistemas Expertos</a>
-    </nav>
-  </header>
+<canvas id="c" aria-hidden="true"></canvas>
 
-  <main class="wrap">
-    <div class="hero">
-      <div>
-        <span class="tag" data-rise style="--i:-3"><span class="live"></span>10.º semestre · Preevaluaciones</span>
-        <h1 class="display" style="margin-top:24px" aria-label="Repasa. Responde. Aprueba."><span class="line" aria-hidden="true"><span style="--i:0">Repasa.</span></span><span class="line" aria-hidden="true"><span style="--i:1">Responde.</span></span><span class="line" aria-hidden="true"><span style="--i:2">Aprueba.</span></span></h1>
-        <p class="lead" data-rise>Bancos de preguntas tipo quiz por materia. Respondes pregunta por pregunta, ves al instante si acertaste y por qué.</p>
-        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:32px;--i:1" data-rise>
-          <a class="btn" href="sistemas-expertos.html">Empezar con Sistemas Expertos →</a>
-          <a class="btn ghost" href="#materias">Ver materias</a>
-        </div>
-      </div>
-      <div class="cubes" aria-hidden="true">
-        <div class="cube b" data-resolve style="--i:0">SE</div>
-        <div class="cube m" data-resolve style="--i:1"><span class="ping"></span>IA</div>
-        <div class="cube s" data-resolve style="--i:2">Móvil</div>
-        <div class="cube y" data-resolve style="--i:3"><span class="ping"></span>Ley</div>
-        <div class="cube" data-resolve style="--i:4">GPS</div>
-        <div class="cube e" data-resolve style="--i:5"><span class="ring"></span><span class="ring ccw"></span>+</div>
-      </div>
-    </div>
+<style>
+#inicio{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:7vh 20px 8vh;text-align:center;cursor:pointer;transition:opacity .8s;z-index:2}
+#inicio h1{font:400 clamp(2.6rem,11vw,4.2rem)/1.2 'Great Vibes',cursive;background:linear-gradient(90deg,var(--rosa),#ffd6e8,var(--cian));-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .2em}
+#tocar{font:italic 500 1.25rem 'Cormorant Garamond',serif;color:var(--texto);background:rgba(123,18,50,.35);border:1px solid rgba(255,95,168,.55);border-radius:99px;padding:.7em 1.6em;cursor:pointer;opacity:0;pointer-events:none;transition:opacity 1s}
+#tocar.ver{opacity:1;pointer-events:auto;animation:late 1.6s ease-in-out infinite}
+@keyframes late{50%{box-shadow:0 0 26px rgba(255,95,168,.6)}}
+#inicio.fuera{opacity:0;pointer-events:none}
+</style>
+<div id="inicio">
+  <h1>Para ti, mi amor</h1>
+  <button id="tocar" type="button">Toca el corazón</button>
+</div>
 
-    <section id="materias">
-      <div style="display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px">
-        <h2 class="display-md" data-reveal>Materias</h2>
-        <span class="mono-label" data-reveal style="--i:1">5 materias · 1 disponible</span>
-      </div>
+<style>
+main{position:relative;z-index:1;max-width:660px;margin:0 auto;padding:48px 16px 72px;display:none}
+main.ver{display:block;animation:subir 1.4s ease both}
+@keyframes subir{from{opacity:0;transform:translateY(40px)}}
+.carta{border-radius:22px;border:1px solid transparent;background:linear-gradient(165deg,rgba(58,8,26,.93),rgba(14,2,7,.93)) padding-box,linear-gradient(150deg,var(--rosa),var(--vino) 40%,var(--vino) 60%,var(--cian)) border-box;box-shadow:0 0 60px rgba(123,18,50,.45);padding:40px 26px}
+.carta h2{font:400 2.8rem/1.3 'Great Vibes',cursive;color:var(--rosa);margin-bottom:18px}
+.carta p{font-size:1.28rem;line-height:1.7;margin-bottom:1.15em;opacity:0;transform:translateY(18px);transition:opacity 1s,transform 1s}
+.carta p.visto{opacity:1;transform:none}
+.carta strong{color:var(--rosa);font-weight:600}
+.carta .final{font:400 2.6rem/1.4 'Great Vibes',cursive;text-align:center;color:var(--cian);margin:1em 0 0;text-shadow:0 0 22px rgba(63,227,238,.45)}
+.carta .firma{font:400 2rem/1.4 'Great Vibes',cursive;text-align:right;color:var(--rosa);margin:.8em 0 0}
+#otra{display:block;margin:32px auto 0;font:italic 500 1.1rem 'Cormorant Garamond',serif;color:var(--texto);background:none;border:1px solid rgba(63,227,238,.5);border-radius:99px;padding:.6em 1.4em;cursor:pointer}
+</style>
+<main id="carta">
+<article class="carta">
+<h2>Hola, amor.</h2>
+<p>La verdad, de una vez te pido perdón si llego a redactarme mal. En fin, amor mío, como ya sabes, hoy cumplimos 4 meses, en los que hemos vivido muchas experiencias nuevas. Algunas han sido divertidas, otras angustiosas, estresantes, nos han hecho enfadar y, bueno, muchas cosas más.</p>
+<p>Sé que no soy perfecto, pero créeme que sí quiero mejorar para llegar a ser una persona a la que sigas amando y con la que quieras continuar. Porque, en verdad, como te lo digo siempre, cada vez que te digo «te amo» no lo hago por compromiso ni nada de eso, lo digo porque realmente lo siento. Algunas veces lo digo muchas veces, lo repito una y otra vez, pero cada vez que lo hago es porque vuelve a llegar ese sentimiento que quiero transmitirle a la persona que amo, a la persona que quiero tener en mi vida, a la persona que quiero ver crecer, cumplir sus sueños y a quien quiero acompañar en cada paso.</p>
+<p>Quiero poder seguirte el paso. Te tengo a ti, que eres una motivación muy grande, porque no quiero que sientas que me estoy quedando atrás. Quiero que estés orgullosa de mí, así como yo lo estoy de ti. Cada cosa que me cuentas, cada logro y cada experiencia tuya van llenando mi corazón y haciendo crecer aún más el amor que te tengo. Pero ya no sé dónde meter tanto amor que siento por ti.</p>
+<p>Cada día me doy cuenta de la persona que eres y de lo increíble que has sido. Escribir libros a los 11 años es algo que, en verdad, todavía me hace preguntarme cómo fue posible. Pero después pienso: es que es mi amor, ella lo hizo posible. Me encanta poder disfrutar de los momentos que compartimos los dos, pero algo que siempre me va a encantar es escucharte.</p>
+<p>Ahora quiero contarte un secreto. Me han preguntado qué es lo que más amo de ti y me he quedado sin palabras. Y no, no es porque no te quiera, ¡no te equivoques! Es simplemente que no sé cómo expresar todo el amor que te tengo. Me encanta escucharte cuando tenemos nuestras conversaciones, sin importar el tema, porque siempre consigues sacarme una sonrisa. Verte es un alivio para mi alma; saber que te tengo enfrente y poder abrazarte es algo que disfruto muchísimo.</p>
+<p>Me has abierto las puertas a algo que nunca pensé tener: un amor tan hermoso como el que compartimos, uno en el que, en ningún momento, he dejado de amarte.</p>
+<p>Y sí, es verdad, hemos tenido discusiones y peleas, la gran mayoría por mi culpa y por mi actitud. Pero quiero que entiendas algo: aunque ya llevemos 4 meses, se me han pasado volando y todavía sigo teniendo ese absurdo miedo de que algún día puedas irte y dejarme, porque eres una persona maravillosa, brillante, inteligente, amable, risueña, amorosa, complaciente… En fin, eres el amor de mi vida.</p>
+<p>No quiero perderte. Eres mi primer amor y quiero que seas también el único amor que quiera tener en mi vida. Quiero seguir viviendo nuevas experiencias, descubriendo cosas y creando recuerdos, pero solamente contigo.</p>
+<p>Amor, una vez más, y lo repito: <strong>TE AMO</strong>. Gracias por estos 4 meses que hemos compartido. De verdad quiero que sean muchos más, que sigamos creciendo juntos y que todavía nos queden muchísimas experiencias por vivir.</p>
+<p>No sé si logré expresarme bien, pero, en verdad, amor, gracias por todo.</p>
+<p class="final">¡Felices 4 meses! ❤️</p>
+<p class="firma">Thomys, para mi vida</p>
+</article>
+<button id="otra" type="button">Ver el corazón otra vez</button>
+</main>
 
-      <div class="grid">
-        <a class="card dark subject" href="sistemas-expertos.html" data-reveal style="--i:0">
-          <div class="top">
-            <span class="tag"><span class="live"></span>Disponible</span>
-            <span class="mono-label" style="color:var(--smoke)">01</span>
-          </div>
-          <div>
-            <h3>Sistemas<br>Expertos</h3>
-            <p>25 preguntas del examen + 28 de práctica extra. SE, Machine Learning, Prolog, REST y Serverless.</p>
-          </div>
-          <span class="go">Abrir repaso →</span>
-        </a>
-
-        <div class="card subject off" data-reveal style="--i:1">
-          <div class="top">
-            <span class="tag ghost">Próximamente</span>
-            <span class="mono-label">02</span>
-          </div>
-          <div>
-            <h3>Inteligencia<br>Artificial</h3>
-            <p>Banco de preguntas en preparación.</p>
-          </div>
-          <span class="go muted">En camino</span>
-        </div>
-
-        <div class="card subject off" data-reveal style="--i:2">
-          <div class="top">
-            <span class="tag ghost">Próximamente</span>
-            <span class="mono-label">03</span>
-          </div>
-          <div>
-            <h3>Computación<br>Móvil</h3>
-            <p>Banco de preguntas en preparación.</p>
-          </div>
-          <span class="go muted">En camino</span>
-        </div>
-
-        <div class="card subject off" data-reveal style="--i:0">
-          <div class="top">
-            <span class="tag ghost">Próximamente</span>
-            <span class="mono-label">04</span>
-          </div>
-          <div>
-            <h3>Legislación<br>Informática</h3>
-            <p>Banco de preguntas en preparación.</p>
-          </div>
-          <span class="go muted">En camino</span>
-        </div>
-
-        <div class="card mist subject" data-reveal style="--i:1">
-          <div class="top">
-            <span class="tag volt">Ganada ✓</span>
-            <span class="mono-label">05</span>
-          </div>
-          <div>
-            <h3>Gerencia de<br>Proyectos</h3>
-            <p>Gerencia de Proyectos de Software ya está aprobada. Sin repaso por ahora.</p>
-          </div>
-          <span class="go muted">—</span>
-        </div>
-
-        <div class="card subject" data-reveal style="--i:2;background:transparent;border:1.5px dashed var(--ash)">
-          <div class="top"><span class="mono-label">+</span></div>
-          <div>
-            <h3 style="color:var(--smoke)">Más<br>repasos</h3>
-            <p>Cada materia nueva se agrega como su propia página.</p>
-          </div>
-          <span></span>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <div class="card dark arc" data-panel style="padding:64px 40px 40px">
-        <span class="mono-label" style="color:var(--smoke)">Cómo funciona</span>
-        <h2 class="display-md" style="margin:16px 0 40px">Tres formas de repasar</h2>
-        <div class="how">
-          <div class="card" data-reveal style="--i:0;background:var(--graphite);color:var(--white)">
-            <span class="num">01</span>
-            <h4>Quiz</h4>
-            <p style="color:var(--smoke)">Una pregunta a la vez, con corrección inmediata, explicación y puntaje al final.</p>
-          </div>
-          <div class="card" data-reveal style="--i:1;background:var(--graphite);color:var(--white)">
-            <span class="num">02</span>
-            <h4>Estudio</h4>
-            <p style="color:var(--smoke)">Todas las preguntas en lista, con la respuesta correcta resaltada para leer de corrido.</p>
-          </div>
-          <div class="card" data-reveal style="--i:2;background:var(--graphite);color:var(--white)">
-            <span class="num">03</span>
-            <h4>Resumen</h4>
-            <p style="color:var(--smoke)">Tabla de conceptos clave para la última pasada antes del examen.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="foot">
-    <div class="wrap">
-      <span>Repasos · Décimo semestre</span>
-      <span class="mono">Hecho para estudiar, no para copiar.</span>
-    </div>
-  </footer>
-  <script src="assets/motion.js"></script>
+<script>
+const cv=document.getElementById('c'),g=cv.getContext('2d'),inicio=document.getElementById('inicio'),tocar=document.getElementById('tocar'),carta=document.getElementById('carta');
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const COL={vino:'#b3184a',hondo:'#7b1232',rosa:'#ff5fa8',cian:'#3fe3ee'};
+const R=(a,b)=>a+Math.random()*(b-a);
+function destello(c){const s=document.createElement('canvas');s.width=s.height=40;const x=s.getContext('2d'),r=x.createRadialGradient(20,20,0,20,20,20);r.addColorStop(0,'#fff');r.addColorStop(.12,c);r.addColorStop(.4,c+'55');r.addColorStop(1,c+'00');x.fillStyle=r;x.fillRect(0,0,40,40);return s}
+const SPR={};for(const k in COL)SPR[k]=destello(COL[k]);
+const corazon=t=>[16*Math.sin(t)**3,-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))-2.5];
+const BORDE=Array.from({length:160},(_,i)=>corazon(i/160*2*Math.PI).map(v=>v*.86));
+function dentro(x,y){let d=false;for(let i=0,j=159;i<160;j=i++){const[a,b]=BORDE[i],[c,e]=BORDE[j];if((b>y)!==(e>y)&&x<(c-a)*(y-b)/(e-b)+a)d=!d}return d}
+/* puntos repartidos por longitud, desde la punta hasta la hendidura */
+function mitad(signo,n){const pts=[],L=[0];for(let i=0;i<=600;i++){pts.push(corazon(Math.PI+signo*Math.PI*i/600));if(i)L.push(L[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]))}
+  const out=[];let j=0;for(let i=0;i<n;i++){const d=L[600]*i/(n-1);while(L[j]<d&&j<600)j++;out.push(pts[j])}return out}
+let W,H,S,cx,cy,hilos=[],relleno=[],aire=[],estado='formando',t0=performance.now(),tRompe=0;
+function particula(tx,ty,c,sale,tam){const a=R(0,6.28),d=R(14,32);return{tx,ty,c,sale,tam,sx:Math.cos(a)*d,sy:Math.sin(a)*d,f:R(0,6.28),vx:0,vy:0,x:0,y:0,a:0}}
+function crear(){hilos=[];relleno=[];
+  [['rosa',1,1,.0],['cian',-1,1,0],['vino',1,.93,.35],['vino',-1,.93,.35],['cian',1,.85,.8],['rosa',-1,.85,.8]].forEach(([c,s,esc,ret])=>{
+    hilos.push({c,p:mitad(s,90).map(([x,y],i)=>particula(x*esc+R(-.3,.3),y*esc+R(-.3,.3),c,ret+i/89*2.6,R(.7,1.5)))})});
+  for(let i=0;i<850;i++){let x,y;do{x=R(-14,14);y=R(-12,13)}while(!dentro(x,y));const u=Math.random();
+    relleno.push(particula(x,y,u<.45?'hondo':u<.82?'vino':u<.91?'rosa':'cian',R(1.2,3.4),R(.5,1.3)))}}
+function medir(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);S=Math.min(W*.86/32,H*.56/29);cx=W/2;cy=H*.49}
+addEventListener('resize',medir);medir();crear();
+for(let i=0;i<70;i++)aire.push({x:R(0,1),y:R(0,1),v:R(.006,.022),f:R(0,6.28),tam:R(5,13),c:['rosa','cian','vino','vino'][i%4]});
+function latido(t){const u=t%1.35;return 1+.055*Math.exp(-((u-.15)**2)/.004)+.035*Math.exp(-((u-.42)**2)/.005)}
+function mover(p,t,pulso,dt){
+  if(estado==='formando'){let k=quieto?1:Math.min(1,Math.max(0,(t-p.sale)/1.7));const e=1-(1-k)**3,giro=(1-e)*2.2,
+      dx=p.sx*(1-e),dy=p.sy*(1-e),co=Math.cos(giro),se=Math.sin(giro),w=quieto?0:.14;
+    p.x=cx+(p.tx+dx*co-dy*se+Math.sin(t*1.7+p.f)*w)*S*pulso;p.y=cy+(p.ty+dx*se+dy*co+Math.cos(t*1.4+p.f)*w)*S*pulso;p.a=Math.min(1,k*3)}
+  else{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.985;p.vy*=.985;p.vy-=8*dt;p.a=Math.max(0,p.a-dt*.55)}}
+function punto(p,tam){if(p.a<=0)return;g.globalAlpha=p.a;g.drawImage(SPR[p.c],p.x-tam/2,p.y-tam/2,tam,tam)}
+let antes=t0;
+function cuadro(ahora){const dt=Math.min(.05,(ahora-antes)/1000);antes=ahora;const t=(ahora-t0)/1000;
+  g.globalCompositeOperation='source-over';g.globalAlpha=1;g.clearRect(0,0,W,H);g.globalCompositeOperation='lighter';
+  for(const a of aire){if(!quieto){a.y-=a.v*dt;if(a.y<-.03){a.y=1.03;a.x=Math.random()}}
+    g.globalAlpha=.25+.2*Math.sin(t*1.3+a.f);g.drawImage(SPR[a.c],a.x*W+Math.sin(t*.5+a.f)*14,a.y*H,a.tam,a.tam)}
+  if(estado!=='carta'){const pulso=estado==='formando'&&t>4.6&&!quieto?latido(t):1,base=Math.max(6,S*.9);
+    const rota=estado==='rompiendo'?Math.max(0,1-(ahora-tRompe)/450):1;
+    for(const h of hilos){for(const p of h.p)mover(p,t,pulso,dt);
+      g.strokeStyle=COL[h.c];g.lineWidth=1;g.globalAlpha=.55*rota;g.beginPath();let pre=null;
+      for(const p of h.p){if(p.a<.95&&estado==='formando'){pre=null;continue}if(pre&&Math.hypot(p.x-pre.x,p.y-pre.y)<S*3.5){g.moveTo(pre.x,pre.y);g.lineTo(p.x,p.y)}pre=p}
+      if(rota>0)g.stroke();
+      for(const p of h.p)punto(p,base*p.tam)}
+    g.lineWidth=.6;
+    for(let k=0;k<4;k++){const a=hilos[k].p,b=hilos[k+2].p;g.strokeStyle=COL[hilos[k+2].c==='vino'?'vino':hilos[k].c];g.globalAlpha=.25*rota;g.beginPath();
+      for(let i=0;i<a.length;i+=3){const q=b[Math.min(89,i+5)];if(a[i].a>.95&&q.a>.95){g.moveTo(a[i].x,a[i].y);g.lineTo(q.x,q.y)}}if(rota>0)g.stroke()}
+    for(const p of relleno){mover(p,t,pulso,dt);punto(p,base*p.tam)}
+    if(estado==='formando'&&(t>4.4||quieto))tocar.classList.add('ver');
+    if(estado==='rompiendo'&&ahora-tRompe>1500)abrir()}
+  requestAnimationFrame(cuadro)}
+function romper(){if(estado!=='formando'||!tocar.classList.contains('ver'))return;estado='rompiendo';tRompe=performance.now();inicio.classList.add('fuera');
+  for(const p of hilos.flatMap(h=>h.p).concat(relleno)){const a=Math.atan2(p.y-cy,p.x-cx)+R(-.5,.5),v=R(60,420);p.vx=Math.cos(a)*v;p.vy=Math.sin(a)*v}}
+function abrir(){estado='carta';inicio.style.visibility='hidden';carta.classList.add('ver');scrollTo(0,0)}
+inicio.addEventListener('click',romper);
+document.getElementById('otra').addEventListener('click',()=>{carta.classList.remove('ver');inicio.style.visibility='';inicio.classList.remove('fuera');tocar.classList.remove('ver');estado='formando';crear();t0=performance.now();scrollTo(0,0)});
+const ojo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visto')}),{threshold:.08});
+document.querySelectorAll('.carta p').forEach(p=>ojo.observe(p));
+requestAnimationFrame(cuadro);
+</script>
 </body>
 </html>
